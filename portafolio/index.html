@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio Kalvora v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a sales piece shown on a tablet or sent by WhatsApp to a food-business owner; confident, few words
+   IDEA   "Carta de cromo": Kalvora presents its own menu of solutions, printed in chrome; the bill (la cuenta) carries the price
+   PICTURE the chrome K render full-bleed; a phone with the real Smash House demo; a chat that flips from chaos to order; a chrome receipt; flip cards
+   COLOUR fixed night palette from the brand: black #000, layer #0c0e11, chrome #e8eaec, silver #bfc3c7, gunmetal #7c8288, platinum #f6f5f2 bands; food photos bring the warmth
+   TYPE   Sora (titles) + Instrument Sans (text) + IBM Plex Mono only on the receipt, as the brand web uses them
+   LAYOUT tablet/laptop: full-bleed hero with title in the dark left corner, then alternating dark and platinum bands up to 1240px; phone: one column, picture before controls */
+:root{color-scheme:dark;--bg:#000;--capa:#0c0e11;--capa2:#15181c;--cr:#e8eaec;--pl:#bfc3c7;--gun:#7c8288;--plat:#f6f5f2;--ink:#07080a;--ink2:#3f444a;--line:rgba(232,234,236,.14);--metal:linear-gradient(180deg,#fff 0%,#e8eaec 36%,#aab0b6 72%,#787e85 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--cr);font:17px/1.55 "Instrument Sans",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;margin:0;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(40px,6.4vw,84px)}
+h2{font-size:clamp(32px,4.4vw,54px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.metal{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.plat{background:var(--plat);color:var(--ink)}
+.capa{background:var(--capa)}
+.kick{font-weight:600;font-size:16px;color:var(--gun);margin-bottom:14px}
+.plat .kick{color:#5b6167}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--pl);max-width:60ch;margin-top:18px}
+.plat .lead{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:40px;font:600 17px/1 "Instrument Sans",Arial,sans-serif;text-decoration:none;background:var(--metal);color:var(--ink);border:1px solid #fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cr);border-color:var(--gun)}
+.plat .btn{background:var(--ink);color:var(--cr);border-color:var(--ink)}
+.plat .btn.ghost{background:transparent;color:var(--ink);border-color:#9aa0a6}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+:focus-visible{outline:3px solid var(--pl);outline-offset:3px}
+.plat :focus-visible{outline-color:var(--ink)}
+.small{font-size:14px;color:var(--gun);margin-top:14px}
+.plat .small{color:#5b6167}
+
+/* barra */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--metal);z-index:20}
+.nav{position:sticky;top:0;z-index:15;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px Sora,Arial,sans-serif;letter-spacing:.32em;text-decoration:none;flex:none}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links a{flex:none;text-decoration:none;font-size:15px;color:var(--pl);padding:0 14px;border-radius:30px;min-height:44px;display:flex;align-items:center}
+.links a:hover{background:var(--capa2);color:var(--cr)}
+
+/* portada */
+.hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:end;overflow:hidden;background:#000}
+.hero picture,.hero .shade{position:absolute;inset:0}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform-origin:72% 60%;will-change:transform}
+.hero .shade{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 42%,rgba(0,0,0,0) 70%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 30%)}
+.hero .txt{position:relative;max-width:1240px;width:100%;margin-inline:auto;padding:120px max(5vw,16px) clamp(48px,8vw,96px)}
+.hero h1{max-width:11ch}
+.hero .lead{max-width:44ch}
+@media (max-width:700px){.hero{align-items:end}.hero img{object-position:50% 20%}.hero .shade{background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,0) 75%)}.hero .txt{padding-top:clamp(260px,50svh,460px)}}
+
+
+/* problema */
+.vs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:40px;background:#e1e3e5;border:1px solid #cfd3d7}
+.seg button{min-height:46px;padding:0 22px;border:0;border-radius:36px;background:transparent;font:600 16px "Instrument Sans",Arial,sans-serif;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--cr)}
+.chat{background:#0f1113;border-radius:34px;padding:12px;box-shadow:0 30px 60px rgba(7,8,10,.25),inset 0 0 0 2px #5a5f65;max-width:420px;width:100%;margin-inline:auto}
+.chat-in{background:#16191c;border-radius:26px;padding:16px 14px 18px;min-height:420px;display:flex;flex-direction:column;gap:10px;color:var(--cr)}
+.chat-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.chat-top i{width:34px;height:34px;border-radius:50%;background:var(--metal);flex:none}
+.chat-top small{display:block;font-weight:400;color:var(--gun);font-size:13px}
+.msg{max-width:84%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#24282c;font-size:15px;line-height:1.4}
+.msg time{display:block;font-size:12px;color:var(--gun);margin-top:4px;text-align:right}
+.msg.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:#3a3f45}
+.msg.order{background:var(--plat);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:13.5px;max-width:92%}
+.msg.order b{font-family:Sora,Arial,sans-serif}
+.msg.order time{color:#5b6167}
+.msg.lost{opacity:.55}
+@media (prefers-reduced-motion:no-preference){.msg{animation:pop .45s both}.msg:nth-child(3){animation-delay:.15s}.msg:nth-child(4){animation-delay:.3s}.msg:nth-child(5){animation-delay:.45s}.msg:nth-child(6){animation-delay:.6s}}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.pts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.pts li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:19px;line-height:1.4}
+.pts li::before{content:"";width:14px;height:14px;margin-top:6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px #c9cdd1}
+.vs-out h3{font-size:clamp(24px,2.6vw,32px);margin-top:28px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
+.phone{width:min(330px,100%);margin-inline:auto;background:linear-gradient(160deg,#f4f5f6,#8e949a 40%,#e8eaec 60%,#5a5f65);border-radius:52px;padding:10px;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.phone .scr{border-radius:43px;overflow:hidden;background:#000;aspect-ratio:390/780}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips button{min-height:46px;padding:0 18px;border-radius:30px;border:1px solid var(--gun);background:transparent;color:var(--cr);font:500 16px "Instrument Sans",Arial,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--cr);color:var(--ink);border-color:var(--cr)}
+.say{margin-top:18px;padding:22px 24px;border-radius:22px;background:var(--capa2);border:1px solid var(--line);min-height:128px}
+.say b{display:block;font:600 20px Sora,Arial,sans-serif}
+.say p{color:var(--pl);margin-top:6px}
+.open{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.qr{width:132px;height:132px;padding:9px;background:#fff;border-radius:16px;flex:none}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.open p{font-size:15px;color:var(--pl);max-width:26ch}
+
+/* incluye */
+.food{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:40px}
+.food img{width:100%;height:clamp(160px,22vw,280px);object-fit:cover;border-radius:24px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.feat{background:var(--capa2);border:1px solid var(--line);border-radius:22px;padding:22px}
+.feat svg{width:30px;height:30px;stroke:var(--cr);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:18px;margin-top:14px}
+.feat p{color:var(--pl);font-size:15.5px;margin-top:6px}
+
+/* precio */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:40px}
+.bill{background:#fff;color:var(--ink);border-radius:20px 20px 0 0;padding:30px 30px 40px;font-family:"IBM Plex Mono",monospace;font-size:15px;box-shadow:0 30px 60px rgba(7,8,10,.16);position:relative;max-width:460px;width:100%;margin-inline:auto;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%}
+.bill-head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:2px dashed #b9bec3}
+.bill-head img{width:44px;height:44px;object-fit:contain}
+.bill-head b{font:600 18px Sora,Arial,sans-serif;letter-spacing:.2em}
+.bill-head small{display:block;color:#5b6167;font-size:13px}
+.bill ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.bill li{display:flex;gap:10px}
+.bill li::before{content:"✓";font-weight:500}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+.row span:last-child{white-space:nowrap}
+.strike span:last-child{text-decoration:line-through;color:#5b6167}
+.total{border-top:2px dashed #b9bec3;margin-top:10px;padding-top:16px;align-items:baseline}
+.total span:first-child{font:600 18px Sora,Arial,sans-serif}
+.total span:last-child{font:700 clamp(36px,5vw,48px)/1 Sora,Arial,sans-serif;letter-spacing:-.03em}
+.tag{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:20px;background:var(--ink);color:var(--cr);font:500 13px "IBM Plex Mono",monospace}
+.cmp{display:grid;gap:14px;margin-top:28px}
+.cmp div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 20px;border-radius:18px;background:var(--capa2);border:1px solid var(--line)}
+.cmp div:last-child{border-color:var(--pl)}
+.cmp b{font:600 16px Sora,Arial,sans-serif}
+.cmp p{color:var(--pl);font-size:16px}
+
+/* planes */
+.trial{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:40px;padding:28px 30px;border-radius:26px;background:linear-gradient(120deg,#2a2d31,#0c0e11);border:1px solid #4a4f55}
+.trial p{color:var(--pl);margin-top:8px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.flip{perspective:1400px;border:0;padding:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;display:grid}
+.flip .in{display:grid;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:28px;display:flex;flex-direction:column;min-height:470px}
+.front{background:linear-gradient(155deg,#1d2024 0%,#0c0e11 60%,#24282c 100%);border:1px solid #4a4f55;position:relative;overflow:hidden}
+.front::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%);transform:translateX(-30%);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.flip:hover .front::after{transition:transform 1.1s;transform:translateX(30%)}}
+.back{transform:rotateY(180deg);background:var(--metal);color:var(--ink)}
+.star .front{border-color:#e8eaec;box-shadow:0 0 0 1px #e8eaec,0 30px 70px rgba(232,234,236,.12)}
+.pill{align-self:flex-start;font-size:14px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid var(--gun);color:var(--pl)}
+.star .pill{background:var(--cr);color:var(--ink);border-color:var(--cr)}
+.face h3{font-size:clamp(30px,3vw,38px);margin-top:22px}
+.for{color:var(--pl);margin-top:10px;font-size:16px}
+.hl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:17px}
+.hl b{font-family:Sora,Arial,sans-serif}
+.face .foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--pl);border-top:1px solid var(--line)}
+.turn{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cr);white-space:nowrap}
+.turn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.back h3{margin-top:0;font-size:26px}
+.back ul{margin:16px 0 0;padding-left:20px;display:grid;gap:7px;font-size:16px}
+.back .foot{color:var(--ink2);border-top-color:rgba(7,8,10,.2)}
+.back .turn{color:var(--ink)}
+.cnav{display:none;gap:10px;justify-content:flex-end;margin-top:14px}
+.cnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gun);background:transparent;color:var(--cr);font-size:20px;cursor:pointer}
+
+/* cotizar */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+.inputs{display:grid;gap:18px}
+.inputs label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.inputs input{font:500 18px "Instrument Sans",Arial,sans-serif;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid #9aa0a6;background:#fff;color:var(--ink);width:100%}
+.inputs small{font-weight:400;color:var(--ink2);font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{min-height:44px;padding:0 14px;border-radius:24px;border:1px solid #9aa0a6;background:transparent;font:500 15px "Instrument Sans",Arial,sans-serif;color:var(--ink);cursor:pointer}
+.result{background:var(--ink);color:var(--cr);border-radius:30px;padding:clamp(24px,3vw,40px);position:sticky;top:76px}
+.result .big{font:700 clamp(40px,6vw,64px)/1 Sora,Arial,sans-serif;letter-spacing:-.03em;margin:10px 0 6px;white-space:nowrap}
+.result p{color:var(--pl)}
+.result .sep{margin-top:22px;padding-top:22px;border-top:1px solid #3a3e43}
+.meter{position:relative;height:18px;border-radius:9px;background:#24282c;margin:14px 0 8px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--metal);border-radius:9px;transition:width .5s}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--gun)}
+.rec{margin-top:22px;padding:18px 20px;border-radius:18px;background:#e8eaec;color:var(--ink)}
+.rec b{display:block;font:600 22px Sora,Arial,sans-serif}
+.rec p{color:var(--ink2);font-size:15px;margin-top:4px}
+.how{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how div{padding:18px 20px;border-radius:18px;background:#fff;border:1px solid #d2d5d9}
+.how b{font:600 17px Sora,Arial,sans-serif}
+.how p{color:var(--ink2);font-size:15.5px;margin-top:6px}
+
+/* medimos */
+.dash{margin-top:40px;border-radius:30px;background:var(--capa2);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+.dash-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.dash-top b{font:600 20px Sora,Arial,sans-serif}
+.dash-top span{font-size:14px;color:var(--gun)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi{padding:18px;border-radius:18px;background:#0c0e11;border:1px solid var(--line)}
+.kpi span{font-size:14px;color:var(--pl)}
+.kpi b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Sora,Arial,sans-serif;margin-top:8px;white-space:nowrap}
+.kpi small{font-size:13px;color:var(--gun)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.panel{padding:20px;border-radius:18px;background:#0c0e11;border:1px solid var(--line)}
+.panel h3{font-size:17px}
+.fig{position:relative;height:200px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px "Instrument Sans",Arial,sans-serif;fill:var(--pl);paint-order:stroke;stroke:#0c0e11;stroke-width:4px}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:118px 1fr 44px;gap:10px;align-items:center;font-size:15px}
+.bar div{height:12px;border-radius:6px;background:#24282c;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--metal);border-radius:6px}
+.bar span:last-child{text-align:right;color:var(--pl)}
+.promise{margin-top:40px;font:600 clamp(24px,3vw,36px)/1.2 Sora,Arial,sans-serif;max-width:30ch}
+
+/* análisis, equipo, cierre */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.step{padding:26px;border-radius:24px;background:#fff;border:1px solid #d2d5d9}
+.step svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step h3{margin-top:16px}
+.step p{color:var(--ink2);margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts span{padding:8px 16px;border-radius:30px;background:#fff;border:1px solid #d2d5d9;font-size:15px;font-weight:600}
+.mono{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font:700 26px Sora,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 35% 30%,#fff,#c9cdd1 55%,#7c8288)}
+.end{text-align:center;position:relative;overflow:hidden}
+.end img{width:min(300px,62vw);margin:0 auto 24px;filter:drop-shadow(0 30px 50px rgba(255,255,255,.08))}
+@media (prefers-reduced-motion:no-preference){.end img{animation:float 6s ease-in-out infinite}}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.end .lead{margin-inline:auto}
+.end .btns{justify-content:center}
+footer{padding:28px max(5vw,16px);color:var(--gun);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* clienta real: Be Happy */
+.client{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:center}
+.stage{position:relative;padding:0 clamp(40px,9vw,120px) clamp(40px,6vw,80px) 0}
+.stage .food-shot{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.stage .phone{position:absolute;right:0;bottom:0;width:clamp(150px,19vw,236px);padding:7px;border-radius:38px;transform:rotate(4deg)}
+.stage .phone .scr{border-radius:32px}
+.stage .seal{position:absolute;left:22px;top:22px;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:40px;background:rgba(7,8,10,.78);backdrop-filter:blur(8px);font-size:14px;font-weight:600}
+.seal img{width:40px;height:40px;border-radius:50%;background:#fff}
+.seal i{width:9px;height:9px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 4px rgba(126,226,168,.2);font-style:normal}
+.proof{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.proof li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.proof span{color:var(--gun)}
+.proof b{font-weight:600}
+.next{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--pl);text-decoration:none;font-weight:600}
+.next:hover{color:var(--cr)}
+.next svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* lo que hacemos (tarjeta platino que sube) */
+.svc{position:relative;z-index:1;background:var(--plat);color:var(--ink);border-radius:60px 60px 0 0;margin-top:-60px;padding:clamp(80px,10vw,128px) max(5vw,20px) clamp(80px,10vw,128px)}
+.svc .kick{color:#5b6167;text-align:center}
+.svc-title{font:800 clamp(3rem,12vw,160px)/.9 Sora,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.045em;text-align:center;margin:0 0 clamp(36px,5vw,64px)}
+.duo{position:sticky;top:62px;z-index:2;display:flex;justify-content:center;gap:10px;padding:10px 0;margin:0 auto clamp(20px,4vw,44px);background:linear-gradient(var(--plat) 80%,rgba(246,245,242,0))}
+.who{display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:40px;border:1px solid #c9cdd1;background:#fff;transition:background .35s,color .35s,border-color .35s}
+.who .mono{width:42px;height:42px;font-size:15px}
+.who b{display:block;font:600 15px Sora,Arial,sans-serif}
+.who small{display:block;font-size:13px;color:#5b6167;transition:color .35s}
+.who.on{background:var(--ink);color:var(--cr);border-color:var(--ink)}
+.who.on small{color:var(--pl)}
+.svc-list{list-style:none;padding:0;margin:0 auto;max-width:1024px}
+.svc-list li{display:flex;align-items:flex-start;gap:clamp(24px,4vw,40px);padding:clamp(32px,4vw,48px) 0}
+.svc-list li+li{border-top:1px solid rgba(12,12,12,.15)}
+.svc-n{font:800 clamp(3rem,10vw,140px)/.82 Sora,Arial,sans-serif;letter-spacing:-.05em;flex:none;width:1.3em;font-variant-numeric:tabular-nums;color:var(--ink);transition:color .5s}
+.svc-b{display:flex;flex-direction:column;gap:clamp(8px,1.4vw,18px);padding-top:4px}
+.svc-b h3{font:500 clamp(1.15rem,2.2vw,2.1rem)/1.1 Sora,Arial,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.svc-b p{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.6;color:#4a4f55;max-width:42rem}
+.svc-b .by{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#4a4f55}
+.svc-b .by i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 10px Sora,Arial,sans-serif;font-style:normal;color:var(--ink);background:radial-gradient(circle at 35% 30%,#fff,#c9cdd1 55%,#7c8288)}
+.anim .svc-list li .svc-n{color:#c9cdd1}
+.anim .svc-list li.on .svc-n{color:var(--ink)}
+.anim .fade{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.25,.1,.25,1)}
+.anim .fade.up{opacity:1;transform:none}
+
+/* campañas */
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.ad{display:flex;flex-direction:column;border-radius:28px;background:var(--capa2);border:1px solid var(--line);overflow:hidden}
+.ad-mock{margin:14px 14px 0;border-radius:18px;overflow:hidden;background:#000;border:1px solid #2a2e33}
+.ad-mock .bar-top{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13px;font-weight:600}
+.ad-mock .bar-top i{width:22px;height:22px;border-radius:50%;background:var(--metal)}
+.ad-mock .bar-top small{display:block;font-weight:400;color:var(--gun);font-size:11.5px}
+.ad-mock img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ad-mock .cta{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;font-size:14px;font-weight:600;background:#1d2024}
+.ad-mock .cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.ad-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.ad-body .when{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid var(--gun);color:var(--pl)}
+.ad-body h3{margin-top:14px;font-size:24px}
+.ad-body dl{margin:14px 0 0;display:grid;gap:12px}
+.ad-body dt{font-size:13px;font-weight:600;color:var(--gun);text-transform:uppercase;letter-spacing:.08em}
+.ad-body dd{margin:2px 0 0;color:var(--cr);font-size:16px;line-height:1.45}
+.pauta{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;padding:20px 24px;border-radius:22px;border:1px dashed var(--gun);color:var(--pl)}
+.pauta b{color:var(--cr);font:600 18px Sora,Arial,sans-serif}
+
+/* capacitación */
+.teach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:40px;padding:clamp(26px,4vw,44px);border-radius:32px;background:var(--metal);color:var(--ink)}
+.teach .hour{font:800 clamp(80px,12vw,150px)/.8 Sora,Arial,sans-serif;letter-spacing:-.06em}
+.teach .hour small{display:block;font:600 15px "Instrument Sans",Arial,sans-serif;letter-spacing:0;margin-top:14px;text-align:center}
+.teach h3{font-size:clamp(24px,2.8vw,34px)}
+.learn{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.learn li{padding:16px;border-radius:18px;background:rgba(255,255,255,.55);font-size:15.5px;line-height:1.4}
+.learn b{display:block;font:600 16px Sora,Arial,sans-serif;margin-bottom:4px}
+.learn svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.teach .note{margin-top:14px;font-size:15px;color:#2b2f34}
+
+/* ticket */
+.tk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px;padding-bottom:clamp(40px,6vw,64px);border-bottom:1px solid #d2d5d9}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rcp{font:400 13.5px/1.5 "IBM Plex Mono",monospace;text-align:left;padding:16px 14px 22px;background:#fff;color:var(--ink);border:1px solid #d2d5d9;border-radius:14px 14px 0 0;cursor:pointer;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;transition:transform .25s,opacity .25s}
+.rcp b{display:block;font:600 14px Sora,Arial,sans-serif;margin-bottom:6px}
+.rcp strong{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed #b9bec3;font:700 20px Sora,Arial,sans-serif;letter-spacing:-.02em}
+.rcp em{display:block;font-style:normal;font-size:12px;color:#5b6167;margin-top:4px}
+.rcp[aria-pressed=false]{opacity:.45;transform:translateY(6px)}
+.rcp[aria-pressed=false] strong{text-decoration:line-through}
+.eq{font:600 clamp(18px,2vw,22px)/1.35 Sora,Arial,sans-serif}
+.eq .big{display:block;font:800 clamp(48px,7vw,84px)/1 Sora,Arial,sans-serif;letter-spacing:-.04em;margin:8px 0}
+.eq p{font:400 16px/1.5 "Instrument Sans",Arial,sans-serif;color:var(--ink2);margin-top:8px}
+.formula{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--cr);font:500 15px "IBM Plex Mono",monospace}
+
+@media (max-width:980px){
+.feats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ads{grid-template-columns:1fr;max-width:560px}
+.learn{grid-template-columns:1fr}
+.dgrid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;scrollbar-width:none}
+.cards .flip{flex:0 0 min(84%,380px);scroll-snap-align:center}
+.cnav{display:flex}
+.how,.steps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+.vs,.demo,.price,.calc{grid-template-columns:1fr}
+.trial{grid-template-columns:1fr}
+.food{grid-template-columns:1fr 1fr}.food img:first-child{grid-column:1/-1}
+.result{position:static}
+.client,.tk,.teach{grid-template-columns:1fr}
+.svc{border-radius:40px 40px 0 0;margin-top:-40px}
+.teach .hour{display:flex;align-items:baseline;gap:14px}.teach .hour small{margin:0;text-align:left}
+}
+@media (max-width:640px){
+.svc{border-radius:40px 40px 0 0}
+.proof li{grid-template-columns:1fr;gap:2px}
+.who{padding-right:12px}.who small{display:none}
+.recs{gap:8px}.rcp{padding:12px 10px 18px;font-size:12px}.rcp strong{font-size:16px}
+.pauta{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+.ads{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;max-width:none;padding-bottom:6px;scrollbar-width:none}
+.ad{flex:0 0 84%;scroll-snap-align:center}
+}
+@media (max-width:480px){
+.feats{grid-template-columns:1fr}
+.cmp div{grid-template-columns:1fr;gap:4px}
+.bar{grid-template-columns:96px 1fr 40px}
+.face{min-height:440px;padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<header class="nav">
+<div class="in">
+<a class="brand" href="#inicio" aria-label="Kalvora, ir al inicio"><svg viewBox="0 0 1269 1269" aria-hidden="true"><path d="M 1053.8,174.3 L 525.8,616.3 L 504.8,599.3 L 515.8,350.3 L 500.8,257.3 L 292.8,257.3 L 288.8,667.3 L 292.8,825.3 L 302.8,848.3 L 289.8,889.3 L 122.8,1093.3 L 292.8,950.3 L 537.8,715.3 L 583.8,733.3 L 642.8,778.3 L 642.8,800.3 L 625.8,811.3 L 879.8,1092.3 L 1145.8,1094.3 L 952.8,847.3 L 842.8,738.3 L 747.8,698.3 L 628.8,692.3 L 607.8,675.3 Z" fill="#E8EAEC"/></svg>KALVORA</a>
+<nav class="links" aria-label="Secciones">
+<a href="#clientas">Clientes</a>
+<a href="#precio">Menú digital</a>
+<a href="#hacemos">Lo que hacemos</a>
+<a href="#planes">Planes</a>
+<a href="#cotizar">Cómo cotizamos</a>
+<a href="#analisis">Análisis gratis</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<picture><source media="(max-width:700px)" srcset="img/m1-v.webp"><img id="heroImg" src="img/m1-h.webp" alt="La K de Kalvora en cromo sobre fondo negro"></picture>
+<div class="shade"></div>
+<div class="txt">
+<p class="kick">Kalvora · Consultoría digital del Oriente Antioqueño</p>
+<h1 class="metal">Soluciones digitales que venden por ti.</h1>
+<p class="lead">Ayudamos a restaurantes, cafés y comidas rápidas a recibir más pedidos, a saber de dónde llega cada cliente y a hacer que vuelva. Primero los números, después la acción.</p>
+<div class="btns">
+<a class="btn" href="#clientas">Mira el menú de una clienta</a>
+<a class="btn ghost" href="#analisis">Quiero mi análisis gratis</a>
+</div>
+</div>
+</section>
+
+<section class="band capa" id="clientas">
+<div class="wrap client">
+<div class="stage">
+<img class="food-shot" src="img/portada-behappy.webp" alt="Waffle con fresas, durazno y helado de Be Happy Waffles">
+<div class="seal"><img src="img/logo-behappy.webp" alt=""><span>Be Happy Waffles</span><i aria-hidden="true"></i></div>
+<div class="phone"><div class="scr"><img src="img/captura-behappy.webp" alt="Menú digital de Be Happy en el celular: waffles, waffles de yuca, arepas, crepes, antojos y bebidas"></div></div>
+</div>
+<div>
+<p class="kick">Ya trabajan con nosotros</p>
+<h2>Este es el menú de una de nuestras clientas.</h2>
+<p class="lead">Be Happy Waffles, en San Antonio de Pereira, Rionegro. Sus clientes ven la carta con fotos, arman su pedido y le llega completo a su WhatsApp.</p>
+<ul class="proof">
+<li><span>Publicado</span><b>Noviembre de 2026</b></li>
+<li><span>Su propia dirección</span><b>wafflesbehappy.com</b></li>
+<li><span>Hecho a su medida</span><b>Sus fotos, sus colores y sus precios</b></li>
+<li><span>Cómo llegan</span><b>Con el QR de su volante</b></li>
+</ul>
+<div class="btns"><a class="btn" href="https://wafflesbehappy.com/" target="_blank" rel="noopener">Abrir el menú de Be Happy</a></div>
+<a class="next" href="#demo">Y este es otro que tenemos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div>
+</div>
+</section>
+
+<section class="band" id="demo">
+<div class="wrap demo">
+<div class="phone"><div class="scr"><img src="img/demo-smash.webp" alt="Pantalla de inicio del menú Smash House Premium: Voy en camino, Reservar mesa y Ver el menú"></div></div>
+<div>
+<p class="kick">Y este es otro que tenemos · Pruébalo tú mismo</p>
+<h2>Smash House Premium. Ábrelo y pide como si fueras tu cliente.</h2>
+<p class="lead">Es nuestro menú de muestra para comidas rápidas, con todas las funciones encendidas. El tuyo sale con tu nombre, tus fotos y tus precios, como el de Be Happy.</p>
+<div class="chips" role="group" aria-label="Formas de pedir">
+<button type="button" data-i="0" aria-pressed="true">Voy en camino</button>
+<button type="button" data-i="1" aria-pressed="false">Reservar mesa</button>
+<button type="button" data-i="2" aria-pressed="false">QR en la mesa</button>
+<button type="button" data-i="3" aria-pressed="false">Arma tu combo</button>
+</div>
+<div class="say" aria-live="polite"><b id="sayT"></b><p id="sayP"></p></div>
+<div class="open">
+<div class="qr" id="qr" aria-label="Código QR del demo"></div>
+<div>
+<a class="btn" href="https://juanj081920-boop.github.io/kalvora-demos/comida-rapida-premium/" target="_blank" rel="noopener">Abrir el menú demo</a>
+<p style="margin-top:12px">O escanea el código con la cámara de tu celular.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band plat" id="problema">
+<div class="wrap">
+<p class="kick">Lo que pasa hoy en tu WhatsApp</p>
+<h2>Cada pregunta sin responder es un pedido que se va para otro lado.</h2>
+<div class="vs">
+<div class="chat" aria-live="polite">
+<div class="chat-in" id="chat"></div>
+</div>
+<div class="vs-out">
+<div class="seg" role="group" aria-label="Comparar">
+<button type="button" id="bSin" aria-pressed="true">Sin Kalvora</button>
+<button type="button" id="bCon" aria-pressed="false">Con Kalvora</button>
+</div>
+<h3 id="vsTitle"></h3>
+<ul class="pts" id="pts"></ul>
+<p class="small">Conversación de ejemplo, con los precios del demo Smash House.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band capa" id="incluye">
+<div class="wrap">
+<p class="kick">Qué incluye tu menú digital</p>
+<h2>Todo lo que tu cliente necesita para pedir sin preguntarte nada.</h2>
+<div class="food">
+<img src="img/doble.webp" alt="Smash doble con cheddar y cebolla caramelizada">
+<img src="img/combo-smash.webp" alt="Combo smash con papas y gaseosa">
+<img src="img/papasq.webp" alt="Papas con queso y tocineta">
+</div>
+<div class="feats" id="feats"></div>
+</div>
+</section>
+
+<section class="band" id="precio">
+<div class="wrap">
+<p class="kick">La cuenta</p>
+<h2>Tu menú digital, listo y funcionando. Lo pagas una sola vez.</h2>
+<div class="price">
+<div class="bill">
+<div class="bill-head"><svg viewBox="0 0 1269 1269" width="40" height="40" aria-hidden="true"><path d="M 1053.8,174.3 L 525.8,616.3 L 504.8,599.3 L 515.8,350.3 L 500.8,257.3 L 292.8,257.3 L 288.8,667.3 L 292.8,825.3 L 302.8,848.3 L 289.8,889.3 L 122.8,1093.3 L 292.8,950.3 L 537.8,715.3 L 583.8,733.3 L 642.8,778.3 L 642.8,800.3 L 625.8,811.3 L 879.8,1092.3 L 1145.8,1094.3 L 952.8,847.3 L 842.8,738.3 L 747.8,698.3 L 628.8,692.3 L 607.8,675.3 Z" fill="#07080a"/></svg><div><b>KALVORA</b><small>Menú digital premium</small></div></div>
+<ul>
+<li>Carta con tus fotos y tus precios</li>
+<li>Pedido ordenado a tu WhatsApp</li>
+<li>Combos y "¿le agregas algo?"</li>
+<li>Domicilio por barrio con su costo</li>
+<li>Voy en camino, reservas y QR de mesa</li>
+<li>Afiche QR para imprimir</li>
+<li>Hosting del primer año</li>
+</ul>
+<div class="row strike"><span>Precio de lista</span><span>$500.000</span></div>
+<div class="row"><span>Descuento 10 %</span><span>−$50.000</span></div>
+<div class="row total"><span>Total</span><span id="tot">$450.000</span></div>
+<span class="tag">Pago único · sin comisión por pedido</span>
+</div>
+<div>
+<p class="lead" style="margin-top:0">Haz la cuenta con nosotros: si tu pedido deja unos $11.000 de ganancia, el menú se paga con unos 40 pedidos. Desde ahí, cada pedido que llega ordenado es tuyo.</p>
+<div class="cmp">
+<div><b>App de domicilios</b><p>Te cobra comisión por cada pedido, todos los meses, y el cliente queda siendo de ellos.</p></div>
+<div><b>Menú Kalvora</b><p>Pagas una vez, el cliente te escribe a ti y su número queda en tu WhatsApp para volver a venderle.</p></div>
+</div>
+<p class="small">Mantenimiento opcional: $120.000 al mes para cambios de precios, platos y promociones.</p>
+<div class="btns"><a class="btn" id="waMenu" href="#" target="_blank" rel="noopener">Quiero el menú para mi negocio</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="svc" id="hacemos" aria-labelledby="svcT">
+<p class="kick fade">Somos dos personas del Oriente Antioqueño</p>
+<h2 class="svc-title fade" id="svcT">Lo que hacemos</h2>
+<div class="duo" aria-hidden="true">
+<div class="who" data-w="JJ"><span class="mono">JJ</span><span><b>Juan José</b><small>Números, menú y campañas</small></span></div>
+<div class="who" data-w="MC"><span class="mono">MC</span><span><b>Carolina</b><small>Contenido, cámara y clases</small></span></div>
+</div>
+<ol class="svc-list" id="svcList"></ol>
+</section>
+
+<section class="band capa" id="campanas">
+<div class="wrap">
+<p class="kick">Las campañas, explicadas sin enredos</p>
+<h2>Cada campaña le habla a una persona distinta y la lleva a pedirte.</h2>
+<p class="lead">Una campaña es un anuncio en Instagram y Facebook que Meta le muestra solo a la gente que elegimos. Estas son las tres que usamos:</p>
+<div class="ads" id="ads" tabindex="0" aria-label="Las tres campañas; desliza para ver más"></div>
+<div class="pauta"><b>¿Y la pauta?</b><p>Es la plata que se le paga a Meta para que muestre tus anuncios. Va aparte del plan y la pagas directo a Meta. Nosotros la manejamos y te decimos en qué se fue cada peso.</p></div>
+</div>
+</section>
+
+<section class="band" id="planes">
+<div class="wrap">
+<p class="kick">Cuando el menú ya vende, llenamos la mesa</p>
+<h2>Contenido y campañas en Meta para que te encuentren y te pidan.</h2>
+<p class="lead">Grabamos en tu local, con tu gente y tu comida. Cada plan lleva tus videos a las personas de tu zona y las manda directo a tu menú.</p>
+<div class="trial">
+<div><h3>La puerta de entrada: un video de prueba</h3><p>Idea, guion, grabación, edición, 7 días de campaña en Meta e informe. Ves cómo responde tu público antes de comprometerte con un plan.</p></div>
+<a class="btn" href="#analisis">Empezar por aquí</a>
+</div>
+<div class="teach">
+<div class="hour">1 h<small>de clase con Carolina</small></div>
+<div>
+<h3>Te capacitamos para que tú también sepas crear tu contenido.</h3>
+<ul class="learn">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M10 18h4"/></svg><b>Grabar con tu celular</b>Luz, encuadre y sonido para que tu comida antoje.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Qué publicar y cuándo</b>Ideas de reels e historias que sí traen pedidos.</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 19z"/><path d="M9 10h6M9 13h4"/></svg><b>Tus redes al día</b>Responder, subir historias y no dejar el perfil quieto.</li>
+</ul>
+<p class="note">Va en los 3 planes. En Arranque empieza después de 2 meses. Así no dependes de nadie, ni siquiera de nosotros.</p>
+</div>
+</div>
+<div class="cards" id="cards"></div>
+<div class="cnav"><button type="button" id="prev" aria-label="Plan anterior">‹</button><button type="button" id="next" aria-label="Plan siguiente">›</button></div>
+<p class="small">Toca cada tarjeta para girarla. La pauta en Meta va aparte y la pagas directo a Meta. Permanencia de 3 meses, porque el algoritmo necesita tiempo para aprender.</p>
+</div>
+</section>
+
+<section class="band plat" id="cotizar">
+<div class="wrap">
+<p class="kick">Cómo cotizamos</p>
+<h2>Cobramos por valor, no por hora. Haz tu propia cuenta.</h2>
+<p class="lead">Un pedido de $25.000 no te deja $25.000. Por eso miramos tu ganancia real y cuidamos que la inversión no se coma tus ventas.</p>
+<div class="tk">
+<div>
+<h3 style="margin-bottom:18px">Paso 1 · Así se mide tu ticket promedio</h3>
+<div class="recs" id="recs"></div>
+<p class="small">Toca un recibo para sacarlo o meterlo en la cuenta.</p>
+</div>
+<div class="eq" aria-live="polite">
+<span id="tkSum">$75.000 ÷ 3 pedidos</span>
+<span class="big" id="tkVal">$25.000</span>
+es tu ticket promedio
+<p>En tu negocio se hace igual con el mes entero: si vendiste $20.000.000 en 800 pedidos, tu ticket es $25.000.</p>
+<span class="formula">Ticket = ventas del mes ÷ pedidos del mes</span>
+<div class="btns" style="margin-top:18px"><button class="btn" type="button" id="tkUse">Usar este ticket en la cuenta</button></div>
+</div>
+</div>
+<h3 style="margin-top:44px">Paso 2 · Lo que te deja cada pedido y cuánto invertir</h3>
+<div class="calc" style="margin-top:24px">
+<div class="inputs">
+<label for="ventas">Ventas al mes<small>Lo que entra a caja, aproximado</small><input id="ventas" inputmode="numeric" value="20.000.000"></label>
+<div class="presets" role="group" aria-label="Ventas de ejemplo"><button type="button" data-v="10000000">$10M</button><button type="button" data-v="20000000">$20M</button><button type="button" data-v="35000000">$35M</button><button type="button" data-v="50000000">$50M</button></div>
+<label for="ticket">Ticket promedio<small>Lo que gasta un cliente por pedido</small><input id="ticket" inputmode="numeric" value="25.000"></label>
+<label for="margen">Ganancia por pedido (%)<small>Lo que queda después de ingredientes y empaque. En comida suele estar entre 35 % y 55 %.</small><input id="margen" inputmode="numeric" value="45"></label>
+<label for="vuelve">Veces al mes que vuelve un cliente fiel<input id="vuelve" inputmode="numeric" value="2"></label>
+</div>
+<div class="result" aria-live="polite">
+<p>Cada pedido te deja</p>
+<div class="big" id="rCon">$11.250</div>
+<p id="rPed"></p>
+<div class="sep">
+<p>Inversión sana al mes en crecimiento (plan + pauta)</p>
+<div class="big" style="font-size:clamp(32px,4.4vw,44px)" id="rInv"></div>
+<div class="meter"><i id="rBar"></i><u style="left:80%"></u></div>
+<div class="scale"><span>0 %</span><span>8 % guía</span><span>10 % techo</span></div>
+<p style="margin-top:14px" id="rRec"></p>
+</div>
+<div class="rec"><b id="rPlan"></b><p id="rWhy"></p></div>
+</div>
+</div>
+<div class="how">
+<div><b>Tu ganancia, no tu precio</b><p>Calculamos con lo que te deja cada pedido, nunca con el precio de venta.</p></div>
+<div><b>Máximo 8 a 10 % de tus ventas</b><p>Si un plan pesa más que eso, te recomendamos uno más pequeño y crecer desde ahí.</p></div>
+<div><b>Clientes que vuelven</b><p>Un cliente nuevo que regresa vale varias veces su primer pedido. Eso también se mide.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="medimos">
+<div class="wrap">
+<p class="kick">Lo que medimos</p>
+<h2>Cada mes te mostramos qué funcionó, con números claros.</h2>
+<div class="dash">
+<div class="dash-top"><b>Informe mensual · Smash House</b><span>Datos de muestra del negocio demo, no son resultados de un cliente</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="dgrid">
+<div class="panel"><h3>Pedidos por WhatsApp, semana a semana</h3><div class="fig" id="fig"><svg id="spark" aria-label="Gráfica de pedidos por semana"></svg></div></div>
+<div class="panel"><h3>De dónde llegaron los pedidos</h3><div class="bars" id="bars"></div></div>
+</div>
+</div>
+<p class="promise">No te prometemos magia. Te prometemos saber qué funciona y qué no, y ajustar cada mes.</p>
+</div>
+</section>
+
+<section class="band plat" id="analisis">
+<div class="wrap">
+<p class="kick">El primer paso no cuesta</p>
+<h2>Tu análisis gratis: te decimos qué hacer primero, con o sin nosotros.</h2>
+<div class="steps">
+<div class="step"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h3>Miramos</h3><p>Tu Instagram, tu ficha de Google Maps y cómo te piden hoy.</p></div>
+<div class="step"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><h3>Hacemos la cuenta</h3><p>Tu ticket, tu ganancia por pedido y cuánto vale un cliente que vuelve.</p></div>
+<div class="step"><svg viewBox="0 0 24 24"><path d="M4 19l5-5 4 4 7-9"/><path d="M15 9h5v5"/></svg><h3>Te entregamos el plan</h3><p>Qué arreglar primero, qué esperar y cuánto invertir según tus ventas.</p></div>
+</div>
+<div class="facts"><span>30 minutos</span><span>En tu local o por videollamada</span><span>Sin compromiso</span></div>
+<div class="btns">
+<a class="btn" id="waAna" href="#" target="_blank" rel="noopener">Pedir mi análisis por WhatsApp</a>
+<a class="btn ghost" href="https://calendly.com/contacto-kalvora/30min" target="_blank" rel="noopener">Elegir día y hora</a>
+</div>
+</div>
+</section>
+
+<section class="band end">
+<div class="wrap">
+<img src="img/k-3d.webp" alt="Emblema K de Kalvora en cromo">
+<h2 class="metal">Hablemos de tu negocio.</h2>
+<p class="lead">Te mostramos el menú en tu celular y hacemos la cuenta con tus números.</p>
+<div class="btns">
+<a class="btn" id="waEnd" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+<a class="btn ghost" href="https://calendly.com/contacto-kalvora/30min" target="_blank" rel="noopener">Agendar mi análisis</a>
+</div>
+<p class="small">WhatsApp +57 304 304 1242</p>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>Kalvora · Consultoría y soluciones digitales · Oriente Antioqueño, Colombia</span><span>kalvora.com.co</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const WA='573043041242';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+$('#waMenu').href=wa('Hola Kalvora, quiero el menú digital para mi negocio.');
+$('#waAna').href=wa('Hola Kalvora, quiero mi análisis gratis.');
+$('#waEnd').href=wa('Hola Kalvora, quiero hablar de mi negocio.');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* barra de avance y portada */
+const prog=$('#prog'),hero=$('#heroImg');
+let tick=false;
+const onScroll=()=>{tick=false;const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);prog.style.transform='scaleX('+p+')';if(!reduce){const y=Math.min(h.scrollTop,900);hero.style.transform='scale('+(1+y/2600)+') translateY('+(y*0.12)+'px)'}};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+/* sin / con */
+const V={
+sin:{t:'Sin Kalvora',h:'Respondes lo mismo todo el día y aun así se pierden pedidos.',p:['Te preguntan precios, domicilio y horario una y otra vez.','El cliente se cansa de esperar y pide en otro lado.','No sabes de dónde llegó ni si va a volver.'],
+m:[['Hola, ¿tienen domicilio a San Antonio?','7:42 p. m.'],['¿Me mandas la carta?','7:43 p. m.'],['¿Cuánto vale la doble?','7:51 p. m.'],['Bueno, ya pedí en otro lado','8:20 p. m.','lost']]},
+con:{t:'Con Kalvora',h:'El pedido llega completo y tú solo confirmas.',p:['El cliente ve fotos, combos y precios sin preguntar.','Llega con dirección, forma de pago y total.','Cada pedido queda contado: qué se vende, de dónde y a qué hora.'],
+m:[['Pedido #0247\nSmash doble x2 ....... $57.800\nPapas con queso x1 .. $14.900\nDomicilio San Antonio  $5.000\nPaga con Nequi\nTOTAL ............... $77.800','7:42 p. m.','order'],['¡Recibido! Sale en 25 minutos.','7:43 p. m.','me'],['Gracias, los espero','7:43 p. m.']]}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const showVs=k=>{const d=V[k];
+$('#chat').innerHTML='<div class="chat-top"><i></i><div>Tu negocio<small>WhatsApp Business</small></div></div>'+d.m.map(m=>'<div class="msg '+(m[2]||'')+'">'+esc(m[0]).replace(/\n/g,'<br>')+'<time>'+m[1]+'</time></div>').join('');
+$('#vsTitle').textContent=d.h;$('#pts').innerHTML=d.p.map(x=>'<li>'+esc(x)+'</li>').join('');
+$('#bSin').setAttribute('aria-pressed',k==='sin');$('#bCon').setAttribute('aria-pressed',k==='con')};
+$('#bSin').onclick=()=>showVs('sin');$('#bCon').onclick=()=>showVs('con');showVs('sin');
+
+/* demo */
+const S=[['Voy en camino','El cliente avisa a qué hora llega y deja el pedido listo. Llega, paga y se va: menos filas y mesas que rotan más.'],
+['Reservar mesa','Reservas para hoy o para otro día, con cuántas personas y la hora. Te llegan ordenadas a tu WhatsApp.'],
+['QR en la mesa','El cliente escanea, pide desde su celular y el pedido te llega con el número de mesa. El mesero atiende más mesas.'],
+['Arma tu combo','Burger, acompañante y bebida por pasos, y al final "¿le agregas algo?". Así sube lo que gasta cada cliente.']];
+const chips=document.querySelectorAll('.chips button');
+const say=i=>{$('#sayT').textContent=S[i][0];$('#sayP').textContent=S[i][1];chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+chips.forEach(b=>b.onclick=()=>say(+b.dataset.i));say(0);
+try{new QRCode($('#qr'),{text:'https://juanj081920-boop.github.io/kalvora-demos/comida-rapida-premium/',width:228,height:228,colorDark:'#07080a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){$('#qr').style.display='none'}
+
+/* incluye */
+const I={foto:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/>',wa:'<path d="M4 20l1.5-4A8 8 0 1 1 8 19z"/><path d="M9 10h6M9 13h4"/>',combo:'<path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/>',moto:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M12 10h-3"/>',reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-3"/>',estrella:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',barras:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const F=[['foto','Tus fotos reales','Antojan más que una carta en PDF o una foto borrosa.'],['wa','Pedido directo a tu WhatsApp','Llega ordenado, con total y forma de pago. Sin comisiones.'],['combo','Combos que suben el ticket','"Arma tu combo" y "¿le agregas algo?" venden por ti.'],['moto','Domicilio por barrio','Cada zona con su costo, pedido mínimo y envío gratis desde un monto.'],['reloj','Voy en camino y reservas','El pedido listo cuando llega el cliente. Mesas reservadas sin llamadas.'],['qr','QR en mesa y afiche','Afiche listo para imprimir. El pedido llega con el número de mesa.'],['estrella','Lo recomendado de la casa','Tu plato estrella primero, favoritos, buscador y agotados.'],['barras','Estadísticas (opcional)','Lo más pedido, barrios y horas pico para crear combos que se venden solos.']];
+$('#feats').innerHTML=F.map(f=>'<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[f[0]]+'</svg><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>').join('');
+
+/* precio: baja de 500 a 450 al verse */
+const tot=$('#tot');
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();let t0=null;const run=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1100);tot.textContent=cop(500000-50000*(1-(1-k)**3));if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}},{threshold:.6});io.observe(tot)}
+
+/* planes */
+const turn='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>';
+const P=[{n:'Arranque',f:'Para empezar a anunciar con orden y medir desde el primer mes.',h:[['4','reels al mes'],['1','jornada de grabación'],['1','campaña: domicilio'],['1 h','de clase desde el mes 3']],i:['4 reels y 8 historias al mes','1 jornada de grabación en tu local','1 campaña de domicilio que lleva mensajes a tu WhatsApp','Perfil de Instagram organizado','Desde el mes 3: clase de 1 hora para grabar y manejar tus redes','Informe mensual de resultados']},
+{n:'Crecimiento',star:1,f:'Para el negocio que ya vende y quiere más pedidos todas las semanas.',h:[['8','reels al mes'],['2','jornadas de grabación'],['2','campañas + recordación'],['1 h','de clase para ti y tu equipo']],i:['8 reels (máx. 20 s), 12 historias y 4 publicaciones','2 jornadas de grabación al mes','2 campañas: domicilio y visitantes','Campaña de recordación desde el mes 2','Clase de 1 hora: cómo grabar tu propio contenido','Respuesta a comentarios y mensajes de lunes a sábado','Informe mensual de resultados']},
+{n:'Completo',f:'Para marcas que quieren ser la primera opción de su zona.',h:[['12','reels al mes'],['3','jornadas de grabación'],['3','campañas + clientes que vuelven'],['1 h','de clase para ti y tu equipo']],i:['12 reels, 20 historias y 6 publicaciones','3 jornadas de grabación al mes','3 campañas, recordación y clientes que vuelven','Clase de 1 hora: cómo grabar y manejar tus redes','Respuesta a comentarios y mensajes todos los días','Informe quincenal y reunión mensual de resultados']}];
+$('#cards').innerHTML=P.map((p,k)=>'<button type="button" class="flip'+(p.star?' star':'')+'" aria-pressed="false"><span class="in">'+
+'<span class="face front"><span class="pill">'+(p.star?'El que más recomendamos':'Plan mensual')+'</span><h3>'+p.n+'</h3><span class="for">'+p.f+'</span><ul class="hl">'+p.h.map(x=>'<li><b>'+x[0]+'</b> '+x[1]+'</li>').join('')+'</ul><span class="foot"><span>Precio según tu análisis</span><span class="turn">'+turn+'Ver todo</span></span></span>'+
+'<span class="face back"><h3>'+p.n+' incluye</h3><ul>'+p.i.map(x=>'<li>'+x+'</li>').join('')+'</ul><span class="foot"><span>Pauta aparte · 3 meses</span><span class="turn">'+turn+'Volver</span></span></span></span></button>').join('');
+document.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+const cards=$('#cards');const step=d=>{const c=cards.querySelector('.flip');cards.scrollBy({left:d*(c.offsetWidth+14),behavior:reduce?'auto':'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+cards.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* calculadora */
+const num=id=>{const v=parseFloat(String($(id).value).replace(/[^\d,]/g,'').replace(',','.'));return isFinite(v)?v:0};
+const calc=()=>{const ven=num('#ventas'),tic=num('#ticket'),mar=Math.min(90,num('#margen')),vue=Math.max(0,num('#vuelve'));
+const con=tic*mar/100,ped=tic>0?ven/tic:0,inv=ven*0.08,ext=con>0?inv/con:0,ltv=con*vue*3,cli=ltv>0?inv/ltv:0;
+$('#rCon').textContent=cop(con);
+$('#rPed').textContent=tic>0?'Hoy haces unos '+Math.round(ped).toLocaleString('es-CO')+' pedidos al mes (unos '+Math.round(ped/30)+' al día).':'Escribe tu ticket promedio.';
+$('#rInv').textContent='hasta '+cop(inv);
+$('#rBar').style.width='80%';
+$('#rRec').textContent=con>0?'Para recuperarla necesitas unos '+Math.round(ext)+' pedidos extra al mes (unos '+(ext/30).toFixed(1).replace('.',',')+' al día), o unos '+Math.ceil(cli)+' clientes nuevos que vuelvan '+vue+' veces al mes durante 3 meses.':'';
+let n,w;if(ven<15e6){n='Menú digital + video de prueba';w='Primero ordenamos cómo te piden y probamos con un video. Cuando los números suban, pasamos a un plan.'}else if(ven<28e6){n='Plan Arranque';w='Pesa poco sobre tus ventas y en 3 meses te muestra con datos si conviene crecer.'}else if(ven<46e6){n='Plan Crecimiento';w='Tu nivel de ventas sostiene más contenido y dos campañas al mismo tiempo.'}else{n='Plan Completo';w='Tienes el volumen para dominar tu zona con contenido y campañas todo el mes.'}
+$('#rPlan').textContent='Te recomendaríamos: '+n;$('#rWhy').textContent=w};
+const fmt=el=>{const v=num('#'+el.id);if(el.id!=='margen'&&el.id!=='vuelve')el.value=v?v.toLocaleString('es-CO'):''};
+['#ventas','#ticket','#margen','#vuelve'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('blur',e=>fmt(e.target))});
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{$('#ventas').value=(+b.dataset.v).toLocaleString('es-CO');calc()});
+calc();
+
+/* tablero de ejemplo */
+const K=[['Pedidos por WhatsApp','312','+18 % vs. mes anterior'],['Mensajes desde anuncios','486','Meta, últimos 30 días'],['Costo por mensaje','$1.540','Pauta ÷ mensajes'],['Clientes que volvieron','27 %','Pidieron 2 veces o más']];
+$('#kpis').innerHTML=K.map(k=>'<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join('');
+const B=[['Instagram',38],['Anuncios en Meta',29],['QR en mesa',18],['Google Maps',10],['Recomendados',5]];
+$('#bars').innerHTML=B.map(b=>'<div class="bar"><span>'+b[0]+'</span><div><i style="width:'+(b[1]/38*100)+'%"></i></div><span>'+b[1]+' %</span></div>').join('');
+const W=[52,58,55,64,61,70,76,84];const sv=$('#spark');
+const draw=()=>{const w=sv.clientWidth,h=sv.clientHeight;if(!w)return;const m={l:8,r:44,t:18,b:26},mx=90,mn=40;
+const x=i=>m.l+i*(w-m.l-m.r)/(W.length-1),y=v=>m.t+(1-(v-mn)/(mx-mn))*(h-m.t-m.b);
+const pts=W.map((v,i)=>x(i)+','+y(v)).join(' ');
+const area='M'+x(0)+','+(h-m.b)+' L'+W.map((v,i)=>x(i)+','+y(v)).join(' L')+' L'+x(W.length-1)+','+(h-m.b)+' Z';
+const lab=w<420?[0,3,7]:[0,1,2,3,4,5,6,7];
+sv.innerHTML='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eaec" stop-opacity=".35"/><stop offset="1" stop-color="#e8eaec" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#g)"/><polyline points="'+pts+'" fill="none" stroke="#e8eaec" stroke-width="3" stroke-linejoin="round"/><circle cx="'+x(7)+'" cy="'+y(84)+'" r="5" fill="#fff"/><text x="'+(x(7)+10)+'" y="'+(y(84)+5)+'">84</text>'+lab.map(i=>'<text x="'+x(i)+'" y="'+(h-6)+'" text-anchor="'+(i===0?'start':i===7?'end':'middle')+'">S'+(i+1)+'</text>').join('')};
+const ro=new ResizeObserver(draw);ro.observe(sv);draw();
+
+/* lo que hacemos: quién lo hace se enciende al bajar */
+const SV=[['Menú digital','JJ','Tu carta con fotos, combos y domicilio por barrio. El cliente pide solo y el pedido te llega completo a WhatsApp.'],
+['Contenido que vende','MC','Vamos a tu local y grabamos tu comida, tu gente y tu ambiente. Reels cortos que dan antojo, hechos para vender y no solo para likes.'],
+['Campañas en Meta','JJ','Les mostramos esos videos a las personas de tu zona y las llevamos directo a tu menú o a tu WhatsApp.'],
+['Capacitación','MC','Una clase de 1 hora para que tú y tu equipo sepan grabar con el celular, qué publicar y cómo tener las redes al día.'],
+['Medición e informe','JJ','Cada mes: cuántos pedidos llegaron, de dónde y cuánto costó cada uno. Con eso decidimos qué repetir y qué cambiar.']];
+const NM={JJ:'Juan José',MC:'Carolina'};
+$('#svcList').innerHTML=SV.map((s,i)=>'<li class="fade" data-w="'+s[1]+'" style="transition-delay:'+(i/10)+'s"><span class="svc-n" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><div class="svc-b"><h3>'+s[0]+'</h3><p>'+s[2]+'</p><span class="by"><i aria-hidden="true">'+s[1]+'</i>Lo hace '+NM[s[1]]+'</span></div></li>').join('');
+const whos=document.querySelectorAll('.who'),rows=document.querySelectorAll('#svcList li');
+const light=li=>{rows.forEach(r=>r.classList.toggle('on',r===li));whos.forEach(w=>w.classList.toggle('on',w.dataset.w===li.dataset.w))};
+light(rows[0]);
+if('IntersectionObserver' in window){
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)light(e.target)}),{rootMargin:'-45% 0px -45% 0px'});rows.forEach(r=>io2.observe(r));
+if(!reduce){document.documentElement.classList.add('anim');
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');io3.unobserve(e.target)}}),{rootMargin:'50px',threshold:0});
+document.querySelectorAll('.fade').forEach(el=>io3.observe(el))}}
+
+/* campañas */
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const AD=[{n:'Domicilio',w:'Desde Arranque',img:'doble.webp',alt:'Anuncio de una smash doble',cta:'Enviar mensaje',a:'Personas que viven cerca de tu local, a pocos minutos en moto.',v:'Tu mejor plato en video, con el botón para escribirte y pedir ya.',m:'Cuántos mensajes y pedidos llegan, y cuánto costó cada uno.'},
+{n:'Visitantes',w:'Crecimiento y Completo',img:'papasq.webp',alt:'Anuncio de papas con queso y tocineta',cta:'Cómo llegar',a:'Gente que pasea por tu municipio o lo visita el fin de semana.',v:'Tu local, tu ambiente y lo que no se pueden perder, con el botón para llegar.',m:'Visitas al perfil, clics para llegar y reservas.'},
+{n:'Recordación',w:'Desde el mes 2 · Crecimiento y Completo',img:'malteada.webp',alt:'Anuncio de una malteada',cta:'Pedir otra vez',a:'Quien ya vio tus videos, te escribió o te compró.',v:'Tu plato estrella o una promo: "¿Se te antoja otra vez?".',m:'Clientes que vuelven a pedir y cada cuánto.'}];
+$('#ads').innerHTML=AD.map(c=>'<article class="ad"><div class="ad-mock" aria-hidden="true"><div class="bar-top"><i></i><span>Tu negocio<small>Publicidad</small></span></div><img src="img/'+c.img+'" alt=""><div class="cta">'+c.cta+arrow+'</div></div><div class="ad-body"><span class="when">'+c.w+'</span><h3>'+c.n+'</h3><dl><dt>A quién le habla</dt><dd>'+c.a+'</dd><dt>Qué ve la persona</dt><dd>'+c.v+'</dd><dt>Qué medimos</dt><dd>'+c.m+'</dd></dl></div></article>').join('');
+
+/* ticket: recibos que se suman y se dividen */
+const R=[['#0251','Combo smash + gaseosa',32500],['#0252','Smash sencilla',18900],['#0253','Burger clásica + malteada',23600]];
+$('#recs').innerHTML=R.map((r,i)=>'<button type="button" class="rcp" aria-pressed="true" data-i="'+i+'"><b>Pedido '+r[0]+'</b>'+r[1]+'<strong>'+cop(r[2])+'</strong><em>Pagado</em></button>').join('');
+let tkNow=25000;
+const tk=()=>{const on=[...document.querySelectorAll('.rcp')].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>R[+b.dataset.i][2]);
+const sum=on.reduce((a,b)=>a+b,0),n=on.length;tkNow=n?Math.round(sum/n):0;
+$('#tkSum').textContent=n?cop(sum)+' ÷ '+n+(n===1?' pedido':' pedidos'):'Toca al menos un recibo';$('#tkVal').textContent=n?cop(tkNow):'$0';$('#tkUse').disabled=!n};
+document.querySelectorAll('.rcp').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');tk()});
+$('#tkUse').onclick=()=>{$('#ticket').value=tkNow.toLocaleString('es-CO');calc();$('#ticket').focus({preventScroll:true});$('.calc').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+tk();
+}
+</script>
+</body>
+</html>
