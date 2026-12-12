@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalvora · Pedidos organizados directo a tu WhatsApp</title>
+<meta name="description" content="Menú digital y contenido para negocios de comida del Oriente Antioqueño: tu cliente arma el pedido y te llega ordenado al WhatsApp. También creamos tus reels, videos y anuncios en Meta.">
+<meta property="og:title" content="Kalvora · Tú atiendes. Tu menú vende.">
+<meta property="og:description" content="Mira los menús de Be Happy y Praga Coffee y agenda tu análisis gratis.">
+<meta property="og:image" content="https://juanj081920-boop.github.io/kalvora-demos/portafolio/img/og.jpg">
+<meta property="og:url" content="https://juanj081920-boop.github.io/kalvora-demos/portafolio/">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/k.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Propuesta Kalvora · dic 2026 · obsidiana y plateado
+   6 pantallas: portada, cómo funciona, ejemplos y para qué sirve, qué incluye, cómo trabajamos, además + agendar.
+   Fraunces (títulos y precio) + Plus Jakarta Sans (texto). El plateado es el único acento. */
+:root{color-scheme:dark;--obs:#0A0B0D;--obs2:#121418;--obs3:#1A1D22;--tx:#EEF0F2;--mu:#A7ADB3;--line:rgba(220,224,228,.14);--ink:#0E1013;--ink2:#3E444A;
+--chrome:linear-gradient(180deg,#fff 0%,#E7EAED 38%,#AEB4BA 72%,#80868D 100%);
+--plat:linear-gradient(155deg,#F7F8F9 0%,#D6DADE 48%,#EEF0F2 70%,#BFC4C9 100%)}
+*{box-sizing:border-box;min-width:0}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--obs);color:var(--tx);font:17px/1.55 "Plus Jakarta Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,70px)}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pl :focus-visible{outline-color:#0E1013}
+.st{min-height:100svh;display:flex;align-items:center;padding:clamp(64px,8vw,110px) max(5vw,18px)}
+.st.alt{background:var(--obs2)}
+.wrap{max-width:1120px;width:100%;margin-inline:auto}
+.kick{font:700 13px/1.45 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:16px}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--mu);max-width:48ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:40px;background:var(--chrome);color:var(--ink);font:700 17px/1 "Plus Jakarta Sans",Arial,sans-serif;text-decoration:none;border:1px solid #fff;box-shadow:0 10px 30px rgba(220,224,228,.14)}
+.btn svg{width:22px;height:22px;fill:var(--ink)}
+.btn.soft{background:transparent;color:var(--tx);box-shadow:none;border:1.5px solid rgba(220,224,228,.35);min-height:46px;padding:0 20px;font-size:15px}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--mu);text-underline-offset:4px}
+.pl{background:var(--plat);color:var(--ink);border-radius:26px}
+.pl .mu{color:var(--ink2)}
+
+.count{position:fixed;right:max(2.5vw,12px);bottom:max(2.5vw,12px);z-index:20;padding:9px 15px;border-radius:40px;background:rgba(18,20,24,.9);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--tx);font:600 13px/1 "Plus Jakarta Sans",Arial,sans-serif;transition:opacity .3s}
+.count.off{opacity:0;pointer-events:none}
+
+/* 1 portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+#s1{position:relative;overflow:hidden;background:radial-gradient(900px 600px at 85% 40%,#20242a 0%,var(--obs) 70%)}
+.brand{display:flex;align-items:center;gap:12px;font:700 15px "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.3em;margin-bottom:clamp(22px,4vw,38px)}
+.brand img{width:52px;height:auto}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.also{margin-top:14px;max-width:48ch;font-size:16.5px;color:var(--mu);padding-left:14px;border-left:2px solid #8E949C}.also b{color:var(--tx)}
+.cta-note{width:100%;font-size:14.5px;color:var(--mu);margin-top:-4px}
+.trust{margin-top:24px;display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mu)}
+.trust b{color:var(--tx)}
+.dots{display:flex;flex:none}
+.dots img{width:38px;height:38px;border-radius:50%;border:2px solid var(--obs);object-fit:cover}
+.dots img+img{margin-left:-10px}
+.plate{position:relative;height:clamp(340px,44vw,520px)}
+.plate .ph{position:absolute;border-radius:26px;overflow:hidden;border:5px solid #E9EBED;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.plate .ph img{width:100%;height:100%;object-fit:cover}
+.p1{width:58%;aspect-ratio:1;right:0;top:0;transform:rotate(3deg)}
+.p2{width:44%;aspect-ratio:1;left:2%;top:8%;transform:rotate(-5deg)}
+.p3{width:40%;aspect-ratio:1;right:10%;bottom:0;transform:rotate(-2deg)}
+.bubble{position:absolute;left:0;bottom:4%;width:min(270px,62%);padding:14px 16px 12px;font-size:14px;line-height:1.5;box-shadow:0 18px 40px rgba(0,0,0,.55);border-radius:18px 18px 18px 4px}
+.bubble .h{display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:4px}
+.bubble .t{display:flex;justify-content:space-between;border-top:1px dashed #8d949b;margin-top:8px;padding-top:6px;font-weight:700}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.plate{order:-1;height:250px;max-width:380px;width:100%;margin-inline:auto}.bubble{font-size:13px;padding:10px 12px;width:min(230px,60%)}#s1{padding-top:34px}.brand{margin-bottom:16px}.brand img{width:44px}}
+
+/* 2 cómo funciona */
+.how{list-style:none;padding:0;margin:clamp(24px,4vw,38px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:h}
+.how li{counter-increment:h;background:var(--obs3);border:1px solid var(--line);border-radius:24px;padding:22px}
+.how li::before{content:counter(h);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--chrome);color:var(--ink);font:700 20px/1 Fraunces,Georgia,serif;margin-bottom:14px}
+.how b{display:block;font:600 20px/1.25 Fraunces,Georgia,serif}
+.who{margin-top:12px;display:grid;gap:8px;font-size:15px;line-height:1.4}
+.who span{display:grid;grid-template-columns:62px 1fr;gap:8px}
+.who i{font:700 12px/1.6 "Plus Jakarta Sans",Arial,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.scene{margin-top:clamp(18px,3vw,28px);padding:clamp(18px,3vw,26px) clamp(20px,3vw,30px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center}
+.scene .tg{font:700 12px/1 "Plus Jakarta Sans",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:30px;background:var(--ink);color:#fff;white-space:nowrap}
+.scene p{font-size:16.5px;line-height:1.55}
+@media (max-width:860px){.how{grid-template-columns:1fr;gap:10px}.how li{padding:16px 18px;display:grid;grid-template-columns:40px 1fr;column-gap:12px}.how li::before{width:40px;height:40px;font-size:18px;margin:0;grid-row:span 2}.how b{font-size:18px}.who{margin-top:6px}.scene{grid-template-columns:1fr;gap:10px}.scene .tg{justify-self:start}}
+
+/* 3 ejemplos + para qué sirve */
+.ex3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.phones{display:flex;gap:clamp(12px,2vw,22px);justify-content:center}
+.cli{flex:1;max-width:230px;text-align:center}
+.phone{background:linear-gradient(160deg,#F4F5F6,#8E949A 40%,#E8EAEC 60%,#5A5F65);border-radius:36px;padding:7px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.phone .scr{border-radius:30px;overflow:hidden;aspect-ratio:390/760;background:#000}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cli h3{margin-top:14px;font-size:19px}
+.cli p{font-size:14px;color:var(--mu)}
+.cli .btn{margin-top:10px}
+.tip{text-align:center;margin-top:16px;font-size:14.5px;color:var(--mu)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(20px,3vw,30px)}
+.why div{background:var(--obs3);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.why b{display:block;font:600 17px/1.25 Fraunces,Georgia,serif}
+.why p{color:var(--mu);font-size:15px;margin-top:6px;line-height:1.45}
+@media (max-width:860px){.ex3{grid-template-columns:1fr}.phones{order:2}.why{grid-template-columns:1fr;gap:8px}.why div{padding:12px 15px}}
+
+/* 4 qué incluye */
+.inc4{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,4vw,52px);align-items:start;margin-top:clamp(22px,3vw,34px)}
+.bill{padding:clamp(22px,3vw,30px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:30px}
+.old{margin-top:16px;color:#5B6167;text-decoration:line-through;font-size:20px}
+.new{font:700 clamp(52px,7vw,78px)/1 Fraunces,Georgia,serif;letter-spacing:-.03em;margin-top:2px}
+.when{margin-top:8px;font-size:15px;color:var(--ink2)}
+.when b{color:var(--ink)}
+.pay{margin-top:12px;padding:10px 14px;border-radius:14px;background:rgba(14,16,19,.09);font-size:15px;font-weight:600}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.items li{display:grid;grid-template-columns:30px 1fr;gap:12px;background:var(--obs3);border:1px solid var(--line);border-radius:18px;padding:13px 16px}
+.items li::before{content:"";width:26px;height:26px;border-radius:50%;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230E1013' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat,var(--chrome)}
+.items b{display:block;font-size:16.5px;line-height:1.3}
+.items span{display:block;color:var(--mu);font-size:15px;line-height:1.4;margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(14px,2vw,20px)}
+.box{background:var(--obs3);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.box h3{font-size:18px}
+.box ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:9px;font-size:15px;line-height:1.4;color:var(--mu)}
+.box li b{color:var(--tx)}
+.box.yes li::before{content:"Sí · ";font-weight:700;color:var(--tx)}
+.box.yes li.no::before{content:"No · "}
+@media (max-width:860px){.inc4,.two{grid-template-columns:1fr}.items li{padding:11px 14px}}
+
+/* 5 cómo trabajamos */
+.steps{list-style:none;padding:0;margin:clamp(24px,4vw,38px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--obs3);border:1px solid var(--line);border-radius:22px;padding:18px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:700 28px/1 Fraunces,Georgia,serif;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.steps b{display:block;font-size:16.5px;line-height:1.3}
+.steps span{display:block;font-size:14.5px;color:var(--mu);margin-top:6px;line-height:1.4}
+.steps li.free{background:var(--plat);color:var(--ink);border-color:#fff}
+.steps li.free::before{background:none;color:var(--ink)}
+.steps li.free span{color:var(--ink2)}
+.fast{margin-top:clamp(18px,3vw,26px);display:flex;align-items:center;gap:20px;padding:18px 24px;max-width:660px}
+.fast strong{flex:none;font:700 clamp(38px,5vw,54px)/1 Fraunces,Georgia,serif;white-space:nowrap}
+.fast p{font-size:16px;color:var(--ink2)}
+.fast p b{color:var(--ink)}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}.steps li:last-child{grid-column:1/-1}}
+@media (max-width:600px){.steps{grid-template-columns:1fr;gap:8px}.steps li{display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:13px 15px}.steps li::before{font-size:22px;margin:0;grid-row:span 2}.steps span{margin-top:2px}.fast{flex-direction:column;align-items:flex-start;gap:6px}}
+
+/* 6 además + cierre */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(22px,3vw,34px)}
+.more div{background:var(--obs3);border:1px solid var(--line);border-radius:24px;padding:22px}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--obs);border:1px solid var(--line);display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:none;stroke:#D5D9DD;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more h3{margin-top:14px}
+.more p{color:var(--mu);font-size:15.5px;margin-top:6px}
+.more small{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--tx)}
+.team{margin-top:14px;font-size:14.5px;color:var(--mu)}
+.close{margin-top:clamp(26px,4vw,40px);padding:clamp(26px,4vw,42px);border-radius:30px;background:var(--plat);color:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.close img{width:clamp(72px,9vw,120px);height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.close h2{font-size:clamp(26px,3.2vw,40px)}
+.close p{color:var(--ink2);margin-top:8px}
+.close .btn{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
+.close .btn svg{fill:#fff}
+.close .small{font-size:14px;margin-top:10px}
+.foot{margin-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mu)}
+#s6{padding-bottom:clamp(90px,10vw,130px)}
+@media (max-width:860px){.more{grid-template-columns:1fr;gap:10px}.more div{padding:16px 18px;display:grid;grid-template-columns:46px 1fr;column-gap:14px}.more h3{margin-top:0;align-self:center}.more p,.more small{grid-column:2}.close{grid-template-columns:1fr;text-align:left}.close img{width:68px}}
+
+.anim .fx{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.anim .fx.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="count off" aria-hidden="true"><span id="cN">1</span> de 6</div>
+<main>
+
+<!-- 1 · Portada -->
+<section class="st" id="s1">
+<div class="wrap hero">
+<div>
+<div class="brand"><img src="img/kalvora-k.webp" alt="" width="52" height="47">KALVORA</div>
+<p class="kick">Menú digital y contenido para negocios de comida del Oriente</p>
+<h1>¿Tus pedidos por WhatsApp llegan <span class="chrome">desordenados?</span></h1>
+<p class="lead">Tus clientes abren un enlace, ven fotos y precios, arman su pedido y te llega ordenado al WhatsApp, con productos y total.</p>
+<p class="also"><b>Y también creamos tu contenido:</b> reels, videos y anuncios en Meta para que más gente te vea.</p>
+<div class="cta">
+<a class="btn wa" href="https://wa.me/573043041242" target="_blank" rel="noopener">Agendar mi análisis gratis</a>
+<a class="link" href="#s3">Ver un menú real ↓</a>
+<p class="cta-note">Análisis gratis, sin compromiso.</p>
+</div>
+<div class="trust"><div class="dots"><img src="img/waffle.webp" alt=""><img src="img/cafe-praga.webp" alt=""></div><p>Ya está publicado en <b>Be Happy</b> (Rionegro) y <b>Praga Coffee</b> (El Santuario).</p></div>
+</div>
+<div class="plate" aria-hidden="true">
+<div class="ph p1"><img src="img/waffle.webp" alt="" fetchpriority="high"></div>
+<div class="ph p2"><img src="img/cafe-praga.webp" alt=""></div>
+<div class="ph p3"><img src="img/burger.webp" alt=""></div>
+<div class="bubble pl"><div class="h"><span>Pedido nuevo · ejemplo</span><span>12:41</span></div>2 × Waffle de la casa<br>1 × Café latte<br>Para recoger en el local<div class="t"><span>Total</span><span>$ 46.000</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 2 · Cómo funciona -->
+<section class="st alt" id="s2">
+<div class="wrap">
+<div class="fx">
+<p class="kick">Qué es y cómo funciona</p>
+<h2>Así pide tu cliente <span class="chrome">y así te llega.</span></h2>
+<p class="lead">Un menú digital con tus fotos y precios. Tu cliente arma el pedido solo y tú lo recibes completo en WhatsApp.</p>
+</div>
+<ol class="how fx">
+<li><b>Abre el enlace</b><div class="who"><span><i>Cliente</i>Ve tus fotos y precios, ordenados por categorías.</span><span><i>Tú</i>Pones el enlace en tu Instagram, tu WhatsApp y tu ficha de Google (tu negocio en el buscador).</span></div></li>
+<li><b>Arma su pedido</b><div class="who"><span><i>Cliente</i>Agrega lo que quiere al carrito, que le sugiere con qué acompañar.</span><span><i>Tú</i>No tienes que explicar el menú uno por uno.</span></div></li>
+<li><b>Lo envía</b><div class="who"><span><i>Cliente</i>Manda el pedido por WhatsApp con un toque.</span><span><i>Tú</i>Lo recibes organizado, con los productos y el total.</span></div></li>
+</ol>
+<div class="scene pl fx"><span class="tg">Ejemplo</span><p>Laura abre tu enlace desde tu Instagram. Mira las fotos, elige por categorías y agrega su plato al carrito. El carrito le sugiere un acompañante y lo suma. Toca enviar, y a ti te llega por WhatsApp cada producto con el total. Sin preguntar "¿cuánto vale?".</p></div>
+</div>
+</section>
+
+<!-- 3 · Ejemplos reales + para qué sirve -->
+<section class="st" id="s3">
+<div class="wrap ex3">
+<div class="fx">
+<div class="phones">
+<div class="cli">
+<div class="phone"><div class="scr"><img src="img/captura-behappy.webp" alt="Menú digital de Be Happy en un celular" loading="lazy"></div></div>
+<h3>Be Happy</h3><p>Waffles · Rionegro</p>
+<a class="btn soft" href="https://wafflesbehappy.com" target="_blank" rel="noopener">Abrir su menú</a>
+</div>
+<div class="cli">
+<div class="phone"><div class="scr"><img src="img/captura-praga.webp" alt="Menú digital de Praga Coffee en un celular" loading="lazy"></div></div>
+<h3>Praga Coffee</h3><p>Café · El Santuario</p>
+<a class="btn soft" href="https://pragacoffee.com" target="_blank" rel="noopener">Abrir su menú</a>
+</div>
+</div>
+<p class="tip">Ábrelos desde tu celular y arma un pedido de prueba, sin enviarlo.</p>
+</div>
+<div class="fx">
+<p class="kick">Menús reales, ya publicados</p>
+<h2>¿Para qué te <span class="chrome">sirve?</span></h2>
+<div class="why">
+<div><b>Menos mensajes repetidos</b><p>Fotos y precios ya están en el menú. Respondes menos "¿qué tienen?" y "¿cuánto vale?".</p></div>
+<div><b>Pedidos claros y completos</b><p>Te llega cada producto y el total, en orden. Menos cosas que anotar a mano.</p></div>
+<div><b>Un carrito que guía la venta</b><p>Le sugiere acompañantes y combos a tu cliente mientras pide. Una invitación a pedir más completo.</p></div>
+<div><b>Un solo enlace para todo</b><p>Lo usas en la bio de Instagram, en WhatsApp y en la ficha de Google (la tarjeta de tu negocio cuando te buscan).</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4 · Qué incluye -->
+<section class="st alt" id="s4">
+<div class="wrap">
+<div class="fx">
+<p class="kick" id="kOf">Qué incluye · oferta de diciembre</p>
+<h2>Todo lo que recibes <span class="chrome">con tu menú.</span></h2>
+</div>
+<div class="inc4">
+<div class="bill pl fx">
+<span class="tag" id="tag">Aprovecha · 10 % de descuento</span>
+<p class="old" id="old">$500.000</p>
+<p class="new" id="new">$450.000</p>
+<p class="when" id="when">Pago único, hasta el 31 de diciembre de 2026</p>
+<p class="pay">No es mensualidad: 50 % al empezar y 50 % al entregar.</p>
+</div>
+<ul class="items fx">
+<li><div><b>Pedido organizado a tu WhatsApp</b><span>Te llega con productos y total, sin armarlo mensaje por mensaje.</span></div></li>
+<li><div><b>Menú por categorías, con fotos y precios</b><span>Tu cliente encuentra rápido lo que busca.</span></div></li>
+<li><div><b>Carrito que guía la venta</b><span>Sugiere acompañantes y combos mientras tu cliente arma su pedido.</span></div></li>
+<li><div><b>Diseño con tu color, tu logo y tu letra</b><span>Tu cliente reconoce tu negocio apenas abre el enlace.</span></div></li>
+<li><div><b>Enlace listo para Instagram, WhatsApp y Google</b><span>Lo copias y lo pegas en tu bio, tu chat y tu ficha de Google.</span></div></li>
+<li><div><b>2 vistas previas y 2 rondas de cambios</b><span>Lo ves antes de salir y pides los ajustes que necesites.</span></div></li>
+<li><div><b>Hosting por 1 año</b><span>El espacio en internet donde vive tu menú, ya pagado.</span></div></li>
+</ul>
+</div>
+<div class="two fx">
+<div class="box"><h3>Lo que debes saber</h3><ul>
+<li><b>El dominio es obligatorio y va aparte.</b> Es la dirección de tu menú, como tunegocio.com. Lo compras tú y queda a tu nombre.</li>
+<li><b>QR para imprimir:</b> si lo quieres, te lo pasamos listo.</li>
+<li><b>Se cotiza aparte:</b> editar fotos e integrar el menú en tu local (QR en mesas u otras conexiones).</li>
+</ul></div>
+<div class="box yes"><h3>¿Es para mi negocio?</h3><ul>
+<li>Vendes comida y ya recibes pedidos por WhatsApp, o quieres recibirlos.</li>
+<li>Hoy repites precios por mensaje o mandas el menú en fotos sueltas.</li>
+<li>Quieres un solo enlace para Instagram, WhatsApp y Google.</li>
+<li class="no">Necesitas que reserven mesa. Este menú recibe pedidos, no reservas.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<!-- 5 · Cómo trabajamos -->
+<section class="st" id="s5">
+<div class="wrap">
+<div class="fx">
+<p class="kick">Cómo trabajamos</p>
+<h2>Cinco pasos, <span class="chrome">sin enredos.</span></h2>
+<p class="lead">Tú pones las fotos y los precios. Nosotros creamos el menú y te lo entregamos.</p>
+</div>
+<ol class="steps fx">
+<li class="free"><b>Análisis gratis por llamada</b><span>Conocemos tu negocio y te decimos qué te sirve. Sin compromiso.</span></li>
+<li><b>Reunión para definir todo</b><span>En tu local si estamos cerca, o por videollamada. Definimos colores, diseño, precio y empezamos con el primer 50 %.</span></li>
+<li><b>Nos mandas fotos y precios</b><span>En una carpeta: una subcarpeta por categoría y cada foto con el nombre del producto.</span></li>
+<li><b>2 vistas previas</b><span>Las revisas y pides tus cambios, hasta 2 rondas.</span></li>
+<li><b>Entrega y segundo 50 %</b><span>Tu menú listo, con su enlace. Ahí pagas la otra mitad.</span></li>
+</ol>
+<div class="fast pl fx"><strong>3 a 4 días</strong><p><b>¿Lo necesitas urgente y tienes todo organizado?</b> Te lo entregamos en 3 a 4 días. Si no, trabajamos a tu ritmo.</p></div>
+</div>
+</section>
+
+<!-- 6 · Además + cierre -->
+<section class="st alt" id="s6">
+<div class="wrap">
+<div class="fx">
+<p class="kick">Además del menú: tu contenido</p>
+<h2>También creamos el contenido <span class="chrome">de tus redes.</span></h2>
+<p class="lead">Reels, videos y anuncios en Meta para que más gente cerca de ti te vea y te escriba. Se cotiza aparte, a la medida de tu negocio, después de conocerlo.</p>
+</div>
+<div class="more fx">
+<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg></span><h3>Reels y videos con Carolina</h3><p>Carolina, la creadora de contenido, graba y edita los reels (videos cortos para Instagram) y los videos de tu negocio. Tú no tienes que salir en cámara.</p><small>Puedes empezar con un anuncio de prueba: 1 video y una campaña corta.</small></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Anuncios en Meta</h3><p>Campañas en Facebook e Instagram para que te vea la gente cerca de tu negocio y te escriba al WhatsApp.</p><small>La pauta (lo que se paga para mostrar el anuncio) la pagas directo a Meta.</small></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>Soluciones a la medida</h3><p>Un asistente que responde tus mensajes de WhatsApp, pide reseñas, envía recordatorios y organiza pedidos e inventario.</p><small>Se cotizan cuando conocemos tu negocio.</small></div>
+</div>
+<p class="team fx">Juan se encarga de los menús, las campañas y los números. Carolina, del contenido.</p>
+<div class="close fx">
+<img src="img/kalvora-k.webp" alt="Kalvora" width="120" height="108">
+<div><h2>Tú atiendes. Tu menú vende.</h2><p>Empecemos por conocer tu negocio. Sin compromiso: el análisis es gratis.</p></div>
+<div><a class="btn wa" href="https://wa.me/573043041242" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Agendar mi análisis gratis</a></div>
+</div>
+<div class="foot"><span>Kalvora · Juan y Carolina</span><span>Oriente Antioqueño · 2026</span></div>
+</div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const msg='https://wa.me/573043041242?text='+encodeURIComponent('Hola Kalvora, quiero agendar el análisis gratis de mi negocio.');
+document.querySelectorAll('a.wa').forEach(a=>a.href=msg);
+
+/* oferta: días que quedan (hora de Colombia) y nunca mostrar una oferta vencida */
+(()=>{const fin=new Date('2027-01-01T00:00:00-05:00'),d=Math.ceil((fin-Date.now())/864e5),w=$('#when'),x=document.createElement('b');
+if(d>1){x.textContent='quedan '+d+' días';w.append(' · ',x)}
+else if(d===1){x.textContent='último día';w.append(' · ',x)}
+else{$('#kOf').textContent='Qué incluye';$('#tag').textContent='Precio 2027';$('#old').hidden=true;$('#new').textContent='Pregúntanos';$('#new').style.fontSize='clamp(40px,5vw,56px)';w.textContent='La oferta de diciembre terminó. Escríbenos y te damos el precio vigente.'}})();
+
+const secs=[...document.querySelectorAll('.st')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target)+1;$('#cN').textContent=i;$('.count').classList.toggle('off',i===1)}}),{rootMargin:'-50% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+document.documentElement.classList.add('anim');
+const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');fo.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.fx').forEach(el=>fo.observe(el));
+}
+</script>
+</body>
+</html>
